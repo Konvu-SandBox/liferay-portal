@@ -90,8 +90,8 @@ public class AIHubClientImpl implements AIHubClient {
 
 	@Override
 	public JSONObject postAIHubAgentInstanceAsServiceAccount(
-			long companyId, JSONObject contextJSONObject,
-			String externalReferenceCode, int timeout)
+			String aiHubAgentDefinitionExternalReferenceCode, long companyId,
+			JSONObject contextJSONObject, int timeout)
 		throws Exception {
 
 		if (!isAIHubCellConfigured(companyId)) {
@@ -109,22 +109,23 @@ public class AIHubClientImpl implements AIHubClient {
 
 		User user =
 			AIHubAgentDefinitionServiceAccountUtil.getServiceAccountUser(
-				externalReferenceCode, companyId);
+				aiHubAgentDefinitionExternalReferenceCode, companyId);
 
 		JSONObject accessTokenJSONObject = AIHubCellAccessTokenWebCacheItem.get(
 			aiHubCellConfiguration, companyId);
 
 		return _postAIHubAgentInstance(
-			accessTokenJSONObject.getString("access_token"), contextJSONObject,
-			externalReferenceCode, aiHubCellConfiguration.serviceURL(), timeout,
+			accessTokenJSONObject.getString("access_token"),
+			aiHubAgentDefinitionExternalReferenceCode, contextJSONObject,
+			aiHubCellConfiguration.serviceURL(), timeout,
 			AIHubCellUserTokenWebCacheItem.get(
 				_localOAuthClient, oAuth2Application, user.getUserId()));
 	}
 
 	@Override
 	public JSONObject postAIHubAgentInstanceAsUser(
-			long companyId, JSONObject contextJSONObject,
-			String externalReferenceCode, int timeout, long userId)
+			String aiHubAgentDefinitionExternalReferenceCode, long companyId,
+			JSONObject contextJSONObject, int timeout, long userId)
 		throws Exception {
 
 		JSONObject authorizationTokenJSONObject =
@@ -133,7 +134,7 @@ public class AIHubClientImpl implements AIHubClient {
 
 		return _postAIHubAgentInstance(
 			authorizationTokenJSONObject.getString("accessToken"),
-			contextJSONObject, externalReferenceCode,
+			aiHubAgentDefinitionExternalReferenceCode, contextJSONObject,
 			authorizationTokenJSONObject.getString("serviceURL"), timeout,
 			authorizationTokenJSONObject.getString("userToken"));
 	}
@@ -191,8 +192,9 @@ public class AIHubClientImpl implements AIHubClient {
 	}
 
 	private JSONObject _postAIHubAgentInstance(
-			String accessToken, JSONObject contextJSONObject,
-			String externalReferenceCode, String serviceURL, int timeout,
+			String accessToken,
+			String aiHubAgentDefinitionExternalReferenceCode,
+			JSONObject contextJSONObject, String serviceURL, int timeout,
 			String userToken)
 		throws Exception {
 
@@ -205,7 +207,8 @@ public class AIHubClientImpl implements AIHubClient {
 			HttpHeaders.CONTENT_TYPE, ContentTypes.APPLICATION_JSON);
 		options.setBody(
 			JSONUtil.put(
-				"agentDefinitionExternalReferenceCode", externalReferenceCode
+				"agentDefinitionExternalReferenceCode",
+				aiHubAgentDefinitionExternalReferenceCode
 			).put(
 				"asynchronous", false
 			).put(
