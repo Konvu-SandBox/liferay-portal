@@ -156,7 +156,7 @@ public class AIHubClientImplTest {
 
 			AssertUtils.assertFailure(
 				NoSuchModelException.class,
-				"No AI Hub resource was found at " + path,
+				"No AI Hub resource was found at " + location,
 				() -> _aiHubClientImpl.getAIHubAgentDefinitionJSONObject(
 					_COMPANY_ID, externalReferenceCode, languageId));
 
