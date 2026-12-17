@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.json.JSONUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.servlet.HttpHeaders;
 import com.liferay.portal.kernel.util.ContentTypes;
 import com.liferay.portal.kernel.util.Http;
@@ -109,7 +110,8 @@ public class AIHubClientImpl implements AIHubClient {
 
 		User user =
 			AIHubAgentDefinitionServiceAccountUtil.getServiceAccountUser(
-				aiHubAgentDefinitionExternalReferenceCode, companyId);
+				aiHubAgentDefinitionExternalReferenceCode, companyId,
+				_userLocalService);
 
 		JSONObject accessTokenJSONObject = AIHubCellAccessTokenWebCacheItem.get(
 			aiHubCellConfiguration, companyId);
@@ -243,5 +245,8 @@ public class AIHubClientImpl implements AIHubClient {
 
 	@Reference
 	private OAuth2ApplicationLocalService _oAuth2ApplicationLocalService;
+
+	@Reference
+	private UserLocalService _userLocalService;
 
 }
