@@ -366,13 +366,13 @@ public class AIHubClientImplTest {
 				JSONUtil.put("access_token", accessToken)
 			);
 
-			String agentUserToken = RandomTestUtil.randomString();
+			String userToken = RandomTestUtil.randomString();
 
 			aiHubCellUserTokenWebCacheItemMockedStatic.when(
 				() -> AIHubCellUserTokenWebCacheItem.get(
 					_localOAuthClient, oAuth2Application, userId)
 			).thenReturn(
-				agentUserToken
+				userToken
 			);
 
 			Assert.assertEquals(
@@ -383,7 +383,7 @@ public class AIHubClientImplTest {
 
 			_assertOptions(
 				aiHubAgentDefinitionExternalReferenceCode, accessToken,
-				contextJSONObject, _SERVICE_URL, timeout, agentUserToken,
+				contextJSONObject, _SERVICE_URL, timeout, userToken,
 				optionsList.get(0));
 
 			Assert.assertEquals(optionsList.toString(), 1, optionsList.size());
