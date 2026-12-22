@@ -14,9 +14,11 @@ import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.model.Layout;
 import com.liferay.portal.kernel.portlet.url.builder.PortletURLBuilder;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PortletKeys;
+import com.liferay.portal.kernel.util.SessionClicks;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.workflow.kaleo.model.KaleoTaskInstanceToken;
 
@@ -47,6 +49,10 @@ public class ViewTasksDisplayContext {
 			"&nestedFieldsDepth=2");
 	}
 
+	public String getAllTasksHTML() {
+		return _allTasksHTML;
+	}
+
 	public Map<String, Object> getBreadcrumbProps() {
 		return HashMapBuilder.<String, Object>put(
 			"breadcrumbItems",
@@ -60,6 +66,12 @@ public class ViewTasksDisplayContext {
 				))
 		).put(
 			"hideSpace", true
+		).build();
+	}
+
+	public Map<String, Object> getCMPMarketplaceBannerProps() {
+		return HashMapBuilder.<String, Object>put(
+			"sessionClicksKey", _CMP_MARKETPLACE_BANNER_DISMISSED_KEY
 		).build();
 	}
 
@@ -148,6 +160,49 @@ public class ViewTasksDisplayContext {
 			));
 	}
 
+	public String getProjectTasksHTML() {
+		return _projectTasksHTML;
+	}
+
+	public Map<String, Object> getTasksQuickFiltersProps() {
+		return HashMapBuilder.<String, Object>put(
+			"apiURL", getAPIURL()
+		).build();
+	}
+
+	public String getWorkflowTasksHTML() {
+		return _workflowTasksHTML;
+	}
+
+	public String getWorkflowTasksOverviewHTML() {
+		return _workflowTasksOverviewHTML;
+	}
+
+	public boolean isCMPEnabled() {
+		if (_allTasksHTML != null) {
+			return true;
+		}
+
+		return false;
+	}
+
+	public boolean isCMPMarketplaceBannerVisible() {
+		return !GetterUtil.getBoolean(
+			SessionClicks.get(
+				_httpServletRequest, _CMP_MARKETPLACE_BANNER_DISMISSED_KEY,
+				null));
+	}
+
+	public void setCMPTasksHTML(
+		String allTasksHTML, String projectTasksHTML, String workflowTasksHTML,
+		String workflowTasksOverviewHTML) {
+
+		_allTasksHTML = allTasksHTML;
+		_projectTasksHTML = projectTasksHTML;
+		_workflowTasksHTML = workflowTasksHTML;
+		_workflowTasksOverviewHTML = workflowTasksOverviewHTML;
+	}
+
 	private String _getLayoutName() {
 		Layout layout = _themeDisplay.getLayout();
 
@@ -158,7 +213,14 @@ public class ViewTasksDisplayContext {
 		return layout.getName(_themeDisplay.getLocale(), true);
 	}
 
+	private static final String _CMP_MARKETPLACE_BANNER_DISMISSED_KEY =
+		"com_liferay_site_cms_site_initializer_cmpMarketplaceBannerDismissed";
+
+	private String _allTasksHTML;
 	private final HttpServletRequest _httpServletRequest;
+	private String _projectTasksHTML;
 	private final ThemeDisplay _themeDisplay;
+	private String _workflowTasksHTML;
+	private String _workflowTasksOverviewHTML;
 
 }

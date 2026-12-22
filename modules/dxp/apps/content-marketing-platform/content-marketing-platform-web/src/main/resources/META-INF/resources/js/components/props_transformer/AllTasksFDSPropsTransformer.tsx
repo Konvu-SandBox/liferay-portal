@@ -11,6 +11,8 @@ import {
 } from '@liferay/frontend-data-set-web';
 import {
 	SimpleActionLinkRenderer,
+	StateLabel,
+	WorkflowStateRenderer,
 	addOnClickToCreationMenuItems,
 	deleteAssetEntriesBulkAction,
 	deleteItemAction,
@@ -19,10 +21,6 @@ import {sub} from 'frontend-js-web';
 import React from 'react';
 
 import {styleActions, styleBulkActions} from '../../utils/actionStyles';
-import {
-	installCMPTabPersistence,
-	registerTabFDS,
-} from '../../utils/cmpTabPersistence';
 import {WORKFLOW_TASK_ACTION_LINK_ID} from '../../utils/constants';
 import getCMPProjectObjectEntryIds from '../../utils/getCMPProjectObjectEntryIds';
 import {getFormattedLabel} from '../../utils/getFormattedText';
@@ -34,7 +32,6 @@ import {
 	WorkflowTaskItemData,
 } from '../../utils/types';
 import WORKFLOW_TASK_MODALS from '../../utils/workflowTaskModals';
-import StateLabel from '../StateLabel';
 import BulkEditAssigneeModalContent from '../modal/BulkEditAssigneeModalContent';
 import BulkEditDueDateModalContent from '../modal/BulkEditDueDateModalContent';
 import BulkEditStateModalContent from '../modal/BulkEditStateModalContent';
@@ -43,7 +40,6 @@ import BulkEditWorkflowDueDateModalContent from '../modal/BulkEditWorkflowDueDat
 import EditAssigneeModalContent from '../modal/EditAssigneeModalContent';
 import ACTIONS from './actions/creationMenuActions';
 import AssigneeRenderer from './cell_renderers/AssigneeRenderer';
-import WorkflowStateRenderer from './cell_renderers/WorkflowStateRenderer';
 import WorkflowTaskActionLinkRenderer from './cell_renderers/WorkflowTaskActionLinkRenderer';
 
 const _CLASS_NAME_KALEO_TASK_INSTANCE_TOKEN =
@@ -96,9 +92,6 @@ export default function AllTasksFDSPropsTransformer({
 		default: false,
 		initialPaginationDelta: 20,
 	}));
-
-	registerTabFDS(id, 0);
-	installCMPTabPersistence();
 
 	return {
 		...otherProps,
@@ -261,9 +254,7 @@ export default function AllTasksFDSPropsTransformer({
 				{
 					component: ({itemData}) =>
 						isWorkflowTask(itemData) ? (
-							<WorkflowStateRenderer
-								embedded={itemData.embedded}
-							/>
+							<WorkflowStateRenderer itemData={itemData} />
 						) : (
 							StateLabel({
 								dueDate: itemData.embedded?.dueDate,
